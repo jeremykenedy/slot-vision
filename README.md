@@ -3,6 +3,8 @@
   <a href="https://github.com/jeremykenedy/slot-vision#gh-dark-mode-only"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="art/banner-mobile-still-dark.d274279a8fb1.svg"><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still-dark.7e263b16cb3e.svg"><source media="(max-width: 600px)" srcset="art/banner-mobile-dark.4b4704ad1559.svg"><img src="art/banner-dark.843b5d9f59b3.svg#gh-dark-mode-only" alt="Slot Vision" width="800"></picture></a>
 </p>
 <p align="center">A native TV screensaver with dimensional slot cabinets, moving reels and seasonal light.</p>
+
+<p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
 <p align="center">
   <a href="https://github.com/jeremykenedy/slot-vision/actions/workflows/ci.yml"><img src="https://github.com/jeremykenedy/slot-vision/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build, tests and coverage"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0"></a>
