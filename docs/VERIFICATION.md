@@ -1,5 +1,11 @@
 # Verification
 
+## 1.1.0, code 2
+
+All three cabinets, all three fullscreen views and Settings were captured on a Google TV API 34 emulator. Screen recordings showed the handle moving before the reels. Two signed 1.0.0 installs updated in place with all seven saved choices preserved. On an API 28 Fire TV, three unrecorded Classic lounge windows of 126 SurfaceFlinger presentation timestamps each measured 30 FPS rounded. The renderer targets 1280x720. These short windows do not measure native 1080p or sustained thermal performance.
+
+## 1.0.0
+
 Validation date: October 16, 2026. Slot Vision uses Filament 1.77.3, original modeled cabinets and three-dimensional spinning reels. The production candidate completed the source, artifact and device checks below.
 
 | Device | API | Evidence | Status |

@@ -1,96 +1,45 @@
 {
-  "apk_sha256": "b1989a2ad94409fb952db95867a1c53d193b076f98ba507e7aa9cc4bb078b40e",
-  "device": "Google TV API34 emulator-5580",
+  "apk_sha256": "5da97bfa2cf928eb287975f88b4fe46ad39628acd78695e086b20f764b3c7b62",
+  "version": "1.1.0",
+  "code": 2,
+  "device": "Google TV API 34 emulator",
   "display": "1920x1080",
   "internal_render": "1280x720",
   "captures": [
     {
-      "file": "casino-classic.png",
-      "settings": {
-        "game": "classic",
-        "season": "atrium",
-        "view": "cabinet",
-        "background": "casino",
-        "speed": "natural",
-        "brightness": "cinematic",
-        "camera": "gentle"
-      },
-      "settle_seconds": 8
+      "file": "casino-classic-androidtv.png",
+      "sha256": "d364a3914b6a474cc7941d1a65b6fdd4b9af9d22e125eb22dba4738e62531823",
+      "bytes": 1845189
     },
     {
-      "file": "casino-palace.png",
-      "settings": {
-        "game": "palace",
-        "season": "autumn",
-        "view": "cabinet",
-        "background": "casino",
-        "speed": "natural",
-        "brightness": "cinematic",
-        "camera": "gentle"
-      },
-      "settle_seconds": 18
+      "file": "casino-garden-androidtv.png",
+      "sha256": "4f670ef41593246f20a71c4589e6fc1f17e470d0fdb4303d13853d61daf6a285",
+      "bytes": 1859479
     },
     {
-      "file": "casino-garden.png",
-      "settings": {
-        "game": "garden",
-        "season": "spring",
-        "view": "cabinet",
-        "background": "casino",
-        "speed": "natural",
-        "brightness": "cinematic",
-        "camera": "gentle"
-      },
-      "settle_seconds": 18
+      "file": "casino-palace-androidtv.png",
+      "sha256": "3c5f1fb70099f69c31090131efc16043da436bc8086c5bbd706e71a13077fbb7",
+      "bytes": 1846092
     },
     {
-      "file": "fullscreen-classic.png",
-      "settings": {
-        "game": "classic",
-        "season": "atrium",
-        "view": "fullscreen",
-        "background": "casino",
-        "speed": "natural",
-        "brightness": "cinematic",
-        "camera": "gentle"
-      },
-      "settle_seconds": 8
+      "file": "fullscreen-classic-androidtv.png",
+      "sha256": "80c62c2a7fc443f1e3a8ccf6c1cb704e1c5fe12e501554c5ff4289105f0b0fc6",
+      "bytes": 1495347
     },
     {
-      "file": "fullscreen-palace.png",
-      "settings": {
-        "game": "palace",
-        "season": "summer",
-        "view": "fullscreen",
-        "background": "casino",
-        "speed": "natural",
-        "brightness": "cinematic",
-        "camera": "gentle"
-      },
-      "settle_seconds": 18
+      "file": "fullscreen-garden-androidtv.png",
+      "sha256": "3c96869b42618dd3aa49cf143727ec281dce70006a532a3b148dc3770e000560",
+      "bytes": 1594355
     },
     {
-      "file": "fullscreen-garden.png",
-      "settings": {
-        "game": "garden",
-        "season": "winter",
-        "view": "fullscreen",
-        "background": "casino",
-        "speed": "natural",
-        "brightness": "cinematic",
-        "camera": "gentle"
-      },
-      "settle_seconds": 18
+      "file": "fullscreen-palace-androidtv.png",
+      "sha256": "177e0a683cb19d02ae783d4fb27397174b8c6ff329b0d627a62f2225386c3522",
+      "bytes": 1812779
+    },
+    {
+      "file": "settings-androidtv.png",
+      "sha256": "90b007335bd4a00aa9ec2114e52b0e64b3eef1c441dda0901fe2de0a606aeacf",
+      "bytes": 87878
     }
-  ],
-  "settings_capture": "settings-androidtv.png",
-  "files": {
-    "casino-garden-androidtv.png": "99018ec2ed34a35878c1bae776bdc8f14d3982f83ba0539a4d8c24a6962eaf5c",
-    "casino-palace-androidtv.png": "888c02e05ab9b6d1155b89cf50e65f7f0f6fbf79d14acd313b218126e7bb6d93",
-    "settings-androidtv.png": "985f7e4ee88208d79b4259eda7170c88b1270706a66c69e0fadf50c69db834c1",
-    "fullscreen-classic-androidtv.png": "66b17a986b93243e16ad283409ba38071e2298bfce47da23f684797a4c8dd1ae",
-    "fullscreen-garden-androidtv.png": "fe0dc313af6fc0146829647ee931e928669461f6605f4b108b36c7f119abb557",
-    "fullscreen-palace-androidtv.png": "f53b0d57d592517b8476a5e488954c445bdd33530c5959c760d6916956e9a321",
-    "casino-classic-androidtv.png": "7ed36dfe88e85d04e809505a62b2008cb3ae2f7a1325b614652a54550126c95d"
-  }
+  ]
 }

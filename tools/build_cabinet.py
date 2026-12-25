@@ -377,7 +377,7 @@ cylinder(
     (0, math.pi / 2, 0),
 )
 sphere("Handle pivot cap", (lever_x + 0.065, -0.02, 0.93), 0.044, cabinet)
-tube(
+shaft = tube(
     "Chrome pull lever",
     [
         (lever_x + 0.07, -0.02, 0.93),
@@ -387,7 +387,14 @@ tube(
     0.012,
     chrome,
 )
-sphere("Polished handle grip", (lever_x + 0.105, -0.17, 1.29), 0.046, grip)
+handle = sphere("Polished handle grip", (lever_x + 0.105, -0.17, 1.29), 0.046, grip)
+if not args.fullscreen:
+    pivot = bpy.data.objects.new("LeverPivot", None)
+    bpy.context.collection.objects.link(pivot)
+    pivot.location = (lever_x + 0.07, -0.02, 0.93)
+    for part in (shaft, handle):
+        part.parent = pivot
+        part.location -= pivot.location
 
 # Full cylinders rotate about their true axle, rather than sliding a picture behind a window.
 atlas_name = "classic" if args.game == "classic" else args.season
@@ -539,12 +546,13 @@ sphere("Beacon crown", (0, 0.02, 1.825), 0.051, beacon_mat).scale = (1, 1, 0.30)
 cylinder("Beacon silver band", (0, 0.02, 1.754), 0.053, 0.006, chrome)
 
 
-# Cabinet pieces are static; retain only reels and environment switches as separate nodes.
+# Keep moving parts separate from static cabinet batches.
 if not args.fullscreen:
     groups = {}
     for obj in list(bpy.data.objects):
         if (
             obj.name.startswith(("Reel_", "Printed reel ", "Lounge_", "Casino_"))
+            or obj.parent == pivot
             or obj.name == "Protective reel glass"
         ):
             continue

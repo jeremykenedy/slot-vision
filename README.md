@@ -73,7 +73,7 @@ Open Slot Vision from the TV app launcher, select **Preview screensaver**, and u
 
 - Classic three-reel, five-reel palace and five-by-five garden layouts.
 - Spring blossom, summer sun, autumn harvest and winter frost themes.
-- Real perspective geometry, curved reel strips, layered cabinet trim and original symbols.
+- A working lever on all three cabinets. The reels start at the bottom of the pull.
 - Settled payline outcomes, proportional flying gold coins and a pulsing jackpot beacon.
 - Fullscreen reels without a machine, with the same winning outcomes and coin showers.
 - Continuous front camera orbit and a choice of private lounge or casino floor.
@@ -118,23 +118,24 @@ Host tests enforce 100% line and branch coverage for `ReelOptions`, `ReelRound` 
 - [Testing](docs/TESTING.md)
 - [Verification and screenshot provenance](docs/VERIFICATION.md)
 - [Releasing](docs/RELEASING.md)
-- [Release notes](docs/releases/v1.0.0.md)
+- [1.1.0 release notes](docs/releases/v1.1.0.md)
+- [1.0.0 release notes](docs/releases/v1.0.0.md)
 - [Changelog](CHANGELOG.md)
 
 Host developers: [integration contract](docs/INTEGRATION.md).
 
 ## Screenshots
 
-Captured from the current native app on the API 34 Google TV emulator. The display captures are 1920x1080; the renderer uses a 1280x720 surface. Scenes are not retouched.
+Captured from Slot Vision 1.1.0 on the API 34 Google TV emulator. The display captures are 1920x1080; the renderer uses a 1280x720 surface. Scenes are not retouched.
 
 <table>
   <tr>
-    <td><img src="art/screenshots/casino-classic-androidtv.png" alt="Classic cabinet in the casino with traditional 777 jackpot and animated coins"></td>
+    <td><img src="art/screenshots/casino-classic-androidtv.png" alt="Classic cabinet in the casino with a chrome lever and red grip"></td>
     <td><img src="art/screenshots/casino-palace-androidtv.png" alt="Five reel palace cabinet in the casino with autumn artwork"></td>
     <td><img src="art/screenshots/casino-garden-androidtv.png" alt="Five row garden cabinet with spring artwork"></td>
   </tr>
   <tr>
-    <td><img src="art/screenshots/fullscreen-classic-androidtv.png" alt="Fullscreen traditional 777 reels and jackpot coin shower"></td>
+    <td><img src="art/screenshots/fullscreen-classic-androidtv.png" alt="Fullscreen classic three-reel view"></td>
     <td><img src="art/screenshots/fullscreen-palace-androidtv.png" alt="Fullscreen five reel palace with summer artwork"></td>
     <td><img src="art/screenshots/fullscreen-garden-androidtv.png" alt="Fullscreen five row garden with winter artwork"></td>
   </tr>

@@ -6,6 +6,21 @@ import org.junit.Test;
 
 public final class ReelRoundTest {
   @Test
+  public void handlePullsToEngagementThenSpringsBackToRest() {
+    assertEquals(0, ReelRound.leverAngle(0), 0);
+    double last = 0;
+    for (int frame = 1; frame <= 30; frame++) {
+      double angle = ReelRound.leverAngle(ReelRound.ENGAGE * frame / 30);
+      assertTrue(angle >= last);
+      last = angle;
+    }
+    assertEquals(96, last, .001);
+    assertTrue(ReelRound.leverAngle(ReelRound.ENGAGE + .15) < last);
+    assertTrue(ReelRound.leverAngle(ReelRound.ENGAGE + .35) < 0);
+    assertEquals(0, ReelRound.leverAngle(ReelRound.ENGAGE + 1), 0);
+  }
+
+  @Test
   public void paysOnlyMatchingRowsFromTheFirstReelAndScalesLongerWins() {
     assertEquals(0, ReelRound.payout(new int[] {0, 1, 2}, 3));
     assertEquals(0, ReelRound.payout(new int[] {1, 0, 0, 0, 0}, 3));

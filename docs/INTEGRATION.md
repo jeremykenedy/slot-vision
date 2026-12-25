@@ -9,10 +9,10 @@
 | Settings | `com.jeremykenedy.reelatrium/.SettingsActivity` |
 | Preview | `com.jeremykenedy.reelatrium/.PreviewActivity` |
 | Minimum API | 23 |
-| Intended release | `v1.0.0` |
+| Intended release | `v1.1.0` |
 | APK | `slot-vision.apk` |
 | Checksum | `slot-vision.apk.sha256` |
-| APK SHA-256 | `0ee21b586f3b306e6da57cacc149bebece35a01e6ef2c7af1512c0ddc51354e4` |
+| APK SHA-256 | `5da97bfa2cf928eb287975f88b4fe46ad39628acd78695e086b20f764b3c7b62` |
 | APK bytes | `62076478` |
 | Settings schema | `content://com.jeremykenedy.reelatrium.settings/schema` |
 | Current settings | `content://com.jeremykenedy.reelatrium.settings/settings` |

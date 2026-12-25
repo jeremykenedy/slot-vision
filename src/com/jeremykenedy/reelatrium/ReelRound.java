@@ -65,6 +65,19 @@ public final class ReelRound {
     return payout <= 0 ? 0 : jackpot() ? 10 : Math.min(6, 1.5 + Math.sqrt(payout) * .12);
   }
 
+  // The reels engage at the bottom of the stroke, as the spring starts to return.
+  static final double ENGAGE = 1.25;
+
+  static double leverAngle(double elapsed) {
+    double t = elapsed - ENGAGE;
+    if (t <= 0) {
+      double pull = Math.max(0, 1 + t / .85);
+      return 96 * pull * pull * (3 - 2 * pull);
+    }
+    if (t >= .9) return 0;
+    return 96 * Math.exp(-7 * t) * (Math.cos(9 * t) + 7.0 / 9 * Math.sin(9 * t));
+  }
+
   public static double roundDuration(int columns, float speed) {
     return settledAt(columns) / speed + 11;
   }

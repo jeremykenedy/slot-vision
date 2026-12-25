@@ -59,6 +59,8 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
   private final int[] readyEntities = new int[128];
   private final int[] reelInstances = new int[5];
   private final float[][] reelRest = new float[5][16];
+  private int lever;
+  private final float[] leverRest = new float[16];
   private final float[] rotation = new float[16];
   private final float[] transform = new float[16];
   private final SharedPreferences preferences;
@@ -88,7 +90,7 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
   private boolean running;
   private boolean destroyed;
   private boolean loading;
-  private long startedNanos;
+  private double seconds;
   private long lastFrameNanos;
   private FullscreenCamera fullscreenCamera = new FullscreenCamera("classic", 16.0 / 9);
 
@@ -230,6 +232,7 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
       }
       if (loading && resourceLoader.asyncGetLoadProgress() >= 1f) {
         loading = false;
+        lastFrameNanos = 0;
         activeMaterials = solidMaterials.apply(asset);
         applySeason(activeSeason);
         for (MaterialInstance material : activeMaterials) {
@@ -241,7 +244,11 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
         asset.releaseSourceData();
       }
     }
-    double seconds = (frameTimeNanos - startedNanos) * 1e-9;
+    if (!renderer.beginFrame(swapChain, frameTimeNanos)) return;
+    // Shader warm-up can take longer than a complete pull on the first frame.
+    if (!loading && lastFrameNanos != 0)
+      seconds += Math.min(.1, (frameTimeNanos - lastFrameNanos) * 1e-9);
+    lastFrameNanos = frameTimeNanos;
     animateReels(seconds);
     if (fullscreen) {
       double x = fullscreenCamera.x(seconds);
@@ -261,11 +268,8 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
           1,
           0);
     }
-    if (renderer.beginFrame(swapChain, frameTimeNanos)) {
-      lastFrameNanos = frameTimeNanos;
-      renderer.render(view);
-      renderer.endFrame();
-    }
+    renderer.render(view);
+    renderer.endFrame();
   }
 
   private void loadSettings() {
@@ -291,7 +295,7 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     reelSectors = "garden".equals(selected[0]) ? 16 : 8;
     loadModel(
         "models/" + (fullscreen ? "fullscreen_" : "") + selected[0] + "_atrium.glb", selected[1]);
-    startedNanos = System.nanoTime();
+    seconds = 0;
   }
 
   private void updateProjection() {
@@ -342,6 +346,9 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     loading = resourceLoader.asyncBeginLoad(asset);
     if (!loading) throw new IllegalStateException("Could not load cabinet resources");
     TransformManager transforms = engine.getTransformManager();
+    int pivot = asset.getFirstEntityByName("LeverPivot");
+    lever = pivot == 0 ? 0 : transforms.getInstance(pivot);
+    if (lever != 0) transforms.getTransform(lever, leverRest);
     for (int i = 0; i < reelInstances.length; i++) {
       int entity = asset.getFirstEntityByName("Reel_" + i);
       reelInstances[i] = entity == 0 ? 0 : transforms.getInstance(entity);
@@ -381,9 +388,11 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
 
   private void animateReels(double seconds) {
     int columns = ReelOptions.columns(activeGame);
-    double duration = ReelRound.roundDuration(columns, speed);
+    double delay = lever == 0 ? 0 : ReelRound.ENGAGE;
+    double duration = ReelRound.roundDuration(columns, speed) + delay;
     long round = (long) Math.floor(seconds / duration);
-    double phase = (seconds - round * duration) * speed;
+    double elapsed = seconds - round * duration;
+    double phase = Math.max(0, elapsed - delay) * speed;
     if (round != roundNumber) {
       previousRound = new ReelRound(roundSeed, round - 1, columns, ReelOptions.rows(activeGame));
       currentRound = new ReelRound(roundSeed, round, columns, ReelOptions.rows(activeGame));
@@ -391,6 +400,11 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     }
     TransformManager transforms = engine.getTransformManager();
     transforms.openLocalTransformTransaction();
+    if (lever != 0) {
+      Matrix.setRotateM(rotation, 0, (float) ReelRound.leverAngle(elapsed), 1, 0, 0);
+      Matrix.multiplyMM(transform, 0, leverRest, 0, rotation, 0);
+      transforms.setTransform(lever, transform);
+    }
     for (int i = 0; i < columns; i++) {
       if (reelInstances[i] == 0) continue;
       float angle =
