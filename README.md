@@ -69,34 +69,24 @@ To update, repeat `firetv-screensavers --install=slot-vision --yes`. To remove, 
 
 ## Quick start
 
-Open Slot Vision from the TV app launcher, select **Preview screensaver**, and use Back to return. Select the game, season, reel speed, lighting, camera orbit, background and cabinet or fullscreen view with the D-pad. Set Slot Vision as the TV's screensaver through the platform settings or Toolkit.
+Open Slot Vision from the TV app launcher, select **Preview screensaver**, and use Back to return. Choose the machine, materials, lighting, motion, outcomes and render quality with the D-pad. Set Slot Vision as the TV's screensaver through the platform settings or Toolkit.
 
 ## Features
 
-- Classic three-reel, five-reel palace and five-by-five garden layouts.
-- Spring blossom, summer sun, autumn harvest and winter frost themes.
-- A working lever on all three cabinets. The reels start at the bottom of the pull.
-- Settled payline outcomes, proportional flying gold coins and a pulsing jackpot beacon.
-- Fullscreen reels without a machine, with the same winning outcomes and coin showers.
-- Continuous front camera orbit and a choice of private lounge or casino floor.
-- Remote settings with persistent choices and Random for each option.
-- No wagers, currency, purchases, accounts, ads, analytics or tracking.
-
-Camera movement shifts the whole scene to reduce fixed imagery. It cannot guarantee protection against image retention or panel damage.
+| Feature | What you can choose | Guide |
+| --- | --- | --- |
+| Machines | Classic, Palace or Garden reels in a modeled cabinet or fullscreen | [Configuration](docs/CONFIGURATION.md) |
+| Reel motion | Sequential stops, three reel speeds and a working handle | [Configuration](docs/CONFIGURATION.md) |
+| Outcomes | Independent reels, occasional wins or frequent wins | [Configuration](docs/CONFIGURATION.md) |
+| Pacing | Brief, balanced or cinematic pauses with optional coin effects | [Configuration](docs/CONFIGURATION.md) |
+| Materials | Five cabinet finishes, six accent colors and seasonal artwork | [Configuration](docs/CONFIGURATION.md) |
+| Camera | Gentle or wide orbit, fixed front or close orbit | [Configuration](docs/CONFIGURATION.md) |
+| Rendering | Adaptive HD, fixed HD or Full HD | [Verification](docs/VERIFICATION.md) |
+| Remote controls | Fourteen saved settings with Random choices | [Settings contract](docs/CONFIGURATION.md) |
 
 ## Configuration
 
-| Setting | Choices | Default |
-| --- | --- | --- |
-| Game | Classic 3x3, palace 5x3, garden 5x5, random | Classic |
-| Season | Midnight atrium, spring, summer, autumn, winter, random | Midnight atrium |
-| Speed | Relaxed, natural, lively, random | Natural |
-| Lighting | Dim, cinematic, bright, random | Cinematic |
-| View | Slot machine, fullscreen reels, random | Slot machine |
-| Camera | Slow front orbit, slow wide front orbit, random | Slow front orbit |
-| Background | Private lounge, casino floor, random | Private lounge |
-
-Random resolves when a scene starts. All options are stored locally. [Settings and provider contract](docs/CONFIGURATION.md).
+Open the app to choose the machine, appearance, camera, pacing and quality with your remote. Random resolves when a scene starts. All options are stored locally. [See every setting](docs/CONFIGURATION.md).
 
 ## Privacy
 
@@ -120,6 +110,8 @@ Host tests enforce 100% line and branch coverage for `ReelOptions`, `ReelRound` 
 - [Testing](docs/TESTING.md)
 - [Verification and screenshot provenance](docs/VERIFICATION.md)
 - [Releasing](docs/RELEASING.md)
+- [Screenshot gallery](docs/SCREENSHOTS.md)
+- [1.2.0 release notes](docs/releases/v1.2.0.md)
 - [1.1.0 release notes](docs/releases/v1.1.0.md)
 - [1.0.0 release notes](docs/releases/v1.0.0.md)
 - [Changelog](CHANGELOG.md)
@@ -128,21 +120,12 @@ Host developers: [integration contract](docs/INTEGRATION.md).
 
 ## Screenshots
 
-Captured from Slot Vision 1.1.0 on the API 34 Google TV emulator. The display captures are 1920x1080; the renderer uses a 1280x720 surface. Scenes are not retouched.
+Slot Vision 1.2.0 on a Google TV API 34 emulator. Display captures are 1920 by 1080. [See the gallery and capture details](docs/SCREENSHOTS.md).
 
 <table>
   <tr>
-    <td><img src="art/screenshots/casino-classic-androidtv.png" alt="Classic cabinet in the casino with a chrome lever and red grip"></td>
-    <td><img src="art/screenshots/casino-palace-androidtv.png" alt="Five reel palace cabinet in the casino with autumn artwork"></td>
-    <td><img src="art/screenshots/casino-garden-androidtv.png" alt="Five row garden cabinet with spring artwork"></td>
-  </tr>
-  <tr>
-    <td><img src="art/screenshots/fullscreen-classic-androidtv.png" alt="Fullscreen classic three-reel view"></td>
-    <td><img src="art/screenshots/fullscreen-palace-androidtv.png" alt="Fullscreen five reel palace with summer artwork"></td>
-    <td><img src="art/screenshots/fullscreen-garden-androidtv.png" alt="Fullscreen five row garden with winter artwork"></td>
-  </tr>
-  <tr>
-    <td><img src="art/screenshots/settings-androidtv.png" alt="Native remote settings with all seven appearance controls"></td>
+    <td><img src="art/screenshots/classic-preview-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 Classic cabinet in the native preview"></td>
+    <td><img src="art/screenshots/settings-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 native remote settings"></td>
   </tr>
 </table>
 

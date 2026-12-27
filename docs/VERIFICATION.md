@@ -2,7 +2,7 @@
 
 ## 1.2.0, code 3 candidate
 
-Local tests, 100% JVM line and branch coverage, 100% installer statement and branch coverage, Spotless, source privacy, documentation links and XML checks passed. Outcome tests exercised 144,000 spins across all tested dimensions and mix choices. Stopping tests checked smooth forward movement and agreement with the payout symbols. The signed candidate requires native visual review, saved preference checks, current screenshots and physical frame pacing verification before publication. The older device evidence below applies to those older builds.
+Local tests, 100% JVM line and branch coverage, 100% installer statement and branch coverage, Spotless, source privacy, documentation links and XML checks passed. Outcome tests exercised 144,000 spins across all tested dimensions and mix choices. Stopping tests checked smooth forward movement and agreement with the payout symbols. A Google TV API 34 emulator opened Settings and Preview from the signed candidate. The later capture renders the cabinet. The first cold preview capture was black while loading, so that pair is not counted as evidence of motion. The current gallery uses the rendered cabinet and settings images. Warmed animation, saved preferences and physical frame pacing still require verification before publication. The older device evidence below applies to those older builds.
 
 ## 1.1.0, code 2
 
