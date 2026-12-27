@@ -1,16 +1,17 @@
 # Screenshots
 
-## Earlier Slot Vision 1.2.0 candidate
+## Slot Vision 1.2.0
 
-These images precede the lounge and background focus refinement. A new native review is pending.
-
-These native Google TV API 34 emulator captures show the signed version 1.2.0 code 3 candidate. The display is 1920 by 1080. The default scene uses a 1280 by 720 render surface, with adaptive internal resolution. Capture dimensions alone do not establish physical TV resolution or frame rate.
+Native captures from the signed Slot Vision 1.2.0 code 3 build on Google TV API 34. The display is 1920 by 1080. The default render surface is 1280 by 720 with adaptive internal scaling. Capture dimensions do not measure physical TV resolution or frame pacing.
 
 <table>
-<tr><td><img src="../art/screenshots/classic-preview-1.2.0-api34-1920.png" alt="Classic cabinet in native preview"></td><td><img src="../art/screenshots/settings-1.2.0-api34-1920.png" alt="Native settings screen"></td></tr>
+<tr><td><img src="../art/screenshots/classic-preview-1.2.0-api34-1920.png" alt="Classic cabinet with the furnished lounge and soft background focus"></td><td><img src="../art/screenshots/classic-motion-1.2.0-api34-1920.png" alt="Later lounge frame with different reel positions"></td><td><img src="../art/screenshots/platinum-casino-1.2.0-api34-1920.png" alt="Platinum finish, sapphire accents and a close casino view with sharp focus"></td></tr>
+<tr><td><img src="../art/screenshots/settings-1.2.0-api34-1920.png" alt="Native Slot Vision settings"></td></tr>
 </table>
 
-The captures establish the displayed scene and settings. The earlier cold preview capture was black while the scene loaded and is excluded from this gallery. A still capture does not establish movement or sustained frame pacing. [Verification](VERIFICATION.md) records the test boundaries. [Capture provenance](../art/screenshots/capture-provenance.json) identifies the source APK and image hashes.
+The alternate preview used bright lighting, close orbit, the casino background, occasional wins, platinum trim, sapphire accents and sharp focus. The provider read back those choices, and the previous settings were restored after the check. The two default lounge captures show changed reel positions. They do not establish sustained frame pacing or coverage of every setting combination.
+
+[Verification](VERIFICATION.md) records the boundaries. [Capture provenance](../art/screenshots/capture-provenance.json) identifies the tested APK and image hashes. The release rebuild changes the bundled preview only. Its DEX and cabinet assets are compared against the native tested build.
 
 ## Earlier 1.1.0 views
 

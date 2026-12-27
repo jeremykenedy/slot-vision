@@ -1,8 +1,12 @@
 # Verification
 
-## 1.2.0, code 3 candidate
+## 1.2.0, code 3
 
-Local tests, 100% JVM line and branch coverage, 100% installer statement and branch coverage, Spotless, source privacy, documentation links and XML checks passed. Outcome tests exercised 144,000 spins across all tested dimensions and mix choices. Stopping tests checked smooth forward movement and agreement with the payout symbols. A Google TV API 34 emulator opened Settings and Preview from the signed candidate. The later capture renders the cabinet. The first cold preview capture was black while loading, so that pair is not counted as evidence of motion. The current gallery uses the rendered cabinet and settings images. Warmed animation, saved preferences and physical frame pacing still require verification before publication. The older device evidence below applies to those older builds.
+The signed app opened Settings and Preview on Google TV API 34. Two warmed default lounge captures show changed reel positions. A second preview used bright lighting, close orbit, casino surroundings, occasional wins, platinum trim, sapphire accents and sharp focus. The provider read back all 15 choices, and the original settings were restored after the test. [Current captures](SCREENSHOTS.md#slot-vision-120) show the tested lounge, casino variant and settings.
+
+Local Java and Python tests, full line and branch coverage for the scoped JVM logic and installer, Spotless, privacy, documentation links and XML checks passed. Outcome tests exercised 144,000 spins across the tested layouts and win mixes. Landing tests compare stopping positions against the symbols used for payouts. Native screenshots came from the signed candidate. The release build changes its bundled preview image and is checked for matching DEX and cabinet assets.
+
+Physical Fire TV frame pacing, long thermal runs, Full HD performance, all machine and option combinations, and restart persistence are not established by these emulator checks. Earlier physical measurements below apply to the earlier builds only.
 
 ## 1.1.0, code 2
 

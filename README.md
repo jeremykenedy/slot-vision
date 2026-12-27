@@ -120,11 +120,12 @@ Host developers: [integration contract](docs/INTEGRATION.md).
 
 ## Screenshots
 
-Earlier Slot Vision 1.2.0 candidate before the lounge refinement, captured on a Google TV API 34 emulator. Display captures are 1920 by 1080. [See the gallery and capture details](docs/SCREENSHOTS.md).
+Slot Vision 1.2.0 on a Google TV API 34 emulator. Display captures are 1920 by 1080. [See the gallery and capture details](docs/SCREENSHOTS.md).
 
 <table>
   <tr>
     <td><img src="art/screenshots/classic-preview-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 Classic cabinet in the native preview"></td>
+    <td><img src="art/screenshots/platinum-casino-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 platinum cabinet and sapphire lighting in the casino"></td>
     <td><img src="art/screenshots/settings-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 native remote settings"></td>
   </tr>
 </table>

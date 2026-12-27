@@ -1,20 +1,39 @@
 {
-  "apk_sha256": "ee6f32e2a9eb10354391069ef0f00fca7b1a9ee9bd98840bfc78fff5166b3f60",
+  "apk_sha256": "7384c833002528198e914764a96d599363ac9f4cfcaa6e148ad0238d1169905e",
   "version": "1.2.0",
   "code": 3,
   "device": "Google TV API 34 emulator",
   "display": "1920x1080",
-  "internal_render": "Default 1280x720 surface, adaptive scale",
+  "internal_render": "1280x720 surface with adaptive internal scale",
   "captures": [
     {
       "file": "classic-preview-1.2.0-api34-1920.png",
-      "sha256": "c04233bfc20da5b1fde3d5b78849720a057a77fec9cf479ed4fcf97d6c3061a7",
-      "bytes": 1435665
+      "sha256": "b2b60572aa2a192d7a66b2acec506b5c2bd47b524720a00ce301263a703df048",
+      "bytes": 1619689
+    },
+    {
+      "file": "classic-motion-1.2.0-api34-1920.png",
+      "sha256": "19f10a2edb8547d0dd793774c861dea29dd86b87eb6bca21b29fe324c27318de",
+      "bytes": 1632553
+    },
+    {
+      "file": "platinum-casino-1.2.0-api34-1920.png",
+      "sha256": "e103f928ced6f4a0f16973f57b5d43b065d2696bbae1bf10b0cb88a1f4dbfa47",
+      "bytes": 1667134
     },
     {
       "file": "settings-1.2.0-api34-1920.png",
-      "sha256": "d4220f53d9358e4d2d0988cbcf43bdaf1d6fe6a5455a83603ef596274630ef86",
-      "bytes": 104796
+      "sha256": "bd69a08ee253cc6ad266dfba99a840daa6f81717de2024bb34d2dffc9da5be41",
+      "bytes": 104785
     }
+  ],
+  "checks": [
+    "Default lounge preview and later frame show changed reels",
+    "Platinum, sapphire, bright, close, casino and sharp settings read back",
+    "Previous settings restored after the alternate preview"
+  ],
+  "limits": [
+    "Physical Fire TV frame pacing not measured for 1.2.0",
+    "Complete option combination matrix not tested"
   ]
 }
