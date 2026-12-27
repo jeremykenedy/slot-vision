@@ -20,6 +20,7 @@ The app-owned provider is `content://com.jeremykenedy.reelatrium.settings`. Quer
 | accent | season, teal, sapphire, ruby, amber, violet, random | season |
 | quality | adaptive, hd, fullhd, random | adaptive |
 | lever | natural, short, off, random | natural |
+| focus | soft, cinematic, sharp, random | soft |
 
 Changes apply when the scene next starts. Random resolves independently for each selected setting. Existing choices carry over without writing replacement defaults.
 
@@ -30,6 +31,10 @@ Changes apply when the scene next starts. Random resolves independently for each
 **Winning effects** offers up to 24 coins in Subtle, up to 96 on a jackpot in Full, or no effects with Off. Jackpot showers last up to four seconds. Other wins last one to three seconds. Subtle caps active emission at 1.7 seconds. The effects use instanced three dimensional coin geometry.
 
 **Cabinet finish** changes the reflective trim to original seasonal metal, champagne gold, brushed platinum, obsidian or rose gold. **Accent lighting** follows the seasonal theme or uses teal, sapphire, ruby, amber or violet. The cabinet continues to use its modeled beveled surfaces, material textures and environment reflections. Seasonal artwork and camera settings apply independently.
+
+**Background focus** offers Soft background, Cinematic blur and Everything sharp. The first two use depth of field centered on the machine, with blur limited to the background. Fullscreen reels remain sharp. Blur uses a capped gather quality and reduced resolution. Choose Everything sharp to skip that pass.
+
+The private lounge now opens into rows of cabinets and seating, with walnut frames, woven wall panels, brass reveals and warm ceiling coves. Two room lights illuminate the foreground and nearby furniture. The existing casino floor remains a separate background choice.
 
 **Camera movement** offers gentle or wide orbit, fixed front and close orbit. Fullscreen mode uses reel geometry and a slow whole frame drift. **Handle movement** chooses a full pull, a shorter pull or no handle motion. Reels start at the bottom of an enabled pull.
 

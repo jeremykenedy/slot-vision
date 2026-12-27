@@ -56,6 +56,7 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
   private final ColorGrading colorGrading;
   private final int cameraEntity;
   private final int keyEntity;
+  private final int[] roomLights = new int[2];
   private final int[] readyEntities = new int[128];
   private final int[] reelInstances = new int[5];
   private final float[][] reelRest = new float[5][16];
@@ -115,7 +116,8 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     view = engine.createView();
     cameraEntity = EntityManager.get().create();
     camera = engine.createCamera(cameraEntity);
-    camera.setExposure(11f, 1f / 125f, 100f);
+    camera.setExposure(4f, 1f / 950f, 100f);
+    camera.setFocusDistance(3.05f);
     view.setScene(scene);
     view.setCamera(camera);
     view.setPostProcessingEnabled(true);
@@ -144,6 +146,17 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
         .castShadows(false)
         .build(engine, keyEntity);
     scene.addEntity(keyEntity);
+    for (int i = 0; i < roomLights.length; i++) {
+      roomLights[i] = EntityManager.get().create();
+      new LightManager.Builder(LightManager.Type.POINT)
+          .position(i == 0 ? -2.6f : 2.6f, 2.5f, -2.4f)
+          .color(1f, .72f, .44f)
+          .intensity(850f)
+          .falloff(7f)
+          .castShadows(false)
+          .build(engine, roomLights[i]);
+      scene.addEntity(roomLights[i]);
+    }
     materials = new UbershaderProvider(engine);
     assetLoader = new AssetLoader(engine, materials, EntityManager.get());
     resourceLoader = new ResourceLoader(engine, true);
@@ -210,6 +223,11 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     materials.destroy();
     if (indirectLight != null) engine.destroyIndirectLight(indirectLight);
     if (environmentTexture != null) engine.destroyTexture(environmentTexture);
+    for (int light : roomLights) {
+      scene.remove(light);
+      engine.destroyEntity(light);
+      EntityManager.get().destroy(light);
+    }
     scene.remove(keyEntity);
     engine.destroyEntity(keyEntity);
     engine.destroyColorGrading(colorGrading);
@@ -267,6 +285,7 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
       double yaw = fixedCamera ? 0 : .16 + Math.sin(seconds * .09) * (wideCamera ? .37 : .18);
       double distance = closeCamera ? 2.65 : 3.2;
       double drift = fixedCamera ? 0 : 1;
+      camera.setFocusDistance((float) distance - .15f);
       camera.lookAt(
           Math.sin(yaw) * distance,
           1.08 + drift * Math.sin(seconds * .051) * .025,
@@ -315,6 +334,21 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     activeGame = selected[0];
     casino = "casino".equals(selected[5]);
     fullscreen = "fullscreen".equals(selected[6]);
+    View.DepthOfFieldOptions depth = new View.DepthOfFieldOptions();
+    depth.enabled = !fullscreen && !"sharp".equals(selected[14]);
+    depth.nativeResolution = false;
+    depth.cocScale = "cinematic".equals(selected[14]) ? 1f : .5f;
+    depth.maxBackgroundCOC = "cinematic".equals(selected[14]) ? 10 : 6;
+    depth.maxForegroundCOC = 1;
+    depth.backgroundRingCount = 3;
+    depth.foregroundRingCount = 1;
+    depth.fastGatherRingCount = 2;
+    depth.filter = View.DepthOfFieldOptions.Filter.MEDIAN;
+    view.setDepthOfFieldOptions(depth);
+    for (int light : roomLights) {
+      int instance = engine.getLightManager().getInstance(light);
+      engine.getLightManager().setIntensity(instance, 850f * lighting);
+    }
     uiHelper.setDesiredSize(fullhd ? 1920 : 1280, fullhd ? 1080 : 720);
     view.setPostProcessingEnabled(true);
     updateProjection();

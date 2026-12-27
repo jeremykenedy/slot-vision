@@ -11,7 +11,7 @@ The standalone build uses aapt2, javac and the checksum pinned R8 tool. Filament
 
 CI sets `UNSIGNED=1` and produces an unsigned review APK. Do not publish or install that artifact over a signed release. `VERSION_NAME` and `VERSION_CODE` configure release metadata; the first release uses `1.0.0` and `1`.
 
-The committed geometry is ready for APK builds. To regenerate the cabinet scenery, use Blender 4.5 LTS and build the static casino lighting cache first:
+The committed geometry is ready for APK builds. Cabinet rebuilds use the baked casino geometry from the committed Classic model if no local casino cache exists. To regenerate the casino lighting itself, use Blender 4.5 LTS and build that cache before the cabinets:
 
 ```sh
 blender --background --factory-startup --python tools/build_casino.py

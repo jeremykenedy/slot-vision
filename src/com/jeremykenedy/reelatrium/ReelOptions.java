@@ -18,7 +18,8 @@ public final class ReelOptions {
     "finish",
     "accent",
     "quality",
-    "lever"
+    "lever",
+    "focus"
   };
   public static final String[] TITLES = {
     "Machine game",
@@ -34,7 +35,8 @@ public final class ReelOptions {
     "Cabinet finish",
     "Accent lighting",
     "Render quality",
-    "Handle movement"
+    "Handle movement",
+    "Background focus"
   };
   public static final String[][] VALUES = {
     {"classic", "palace", "garden", "random"},
@@ -50,7 +52,8 @@ public final class ReelOptions {
     {"original", "champagne", "platinum", "obsidian", "rose", "random"},
     {"season", "teal", "sapphire", "ruby", "amber", "violet", "random"},
     {"adaptive", "hd", "fullhd", "random"},
-    {"natural", "short", "off", "random"}
+    {"natural", "short", "off", "random"},
+    {"soft", "cinematic", "sharp", "random"}
   };
   public static final String[][] LABELS = {
     {"Classic three reels", "Palace five reels", "Garden twenty-five tiles", "Random"},
@@ -66,7 +69,8 @@ public final class ReelOptions {
     {"Original", "Champagne gold", "Brushed platinum", "Obsidian", "Rose gold", "Random"},
     {"Follow season", "Teal", "Sapphire", "Ruby", "Amber", "Violet", "Random"},
     {"Adaptive HD", "Fixed HD", "Full HD", "Random"},
-    {"Full pull", "Short pull", "Off", "Random"}
+    {"Full pull", "Short pull", "Off", "Random"},
+    {"Soft background", "Cinematic blur", "Everything sharp", "Random"}
   };
   public static final String[] DEFAULTS = {
     "classic",
@@ -82,7 +86,8 @@ public final class ReelOptions {
     "original",
     "season",
     "adaptive",
-    "natural"
+    "natural",
+    "soft"
   };
 
   private ReelOptions() {}

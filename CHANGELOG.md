@@ -2,7 +2,7 @@
 
 ## 1.2.0
 
-Independent outcomes replace scheduled jackpots and guaranteed wins. Reels accelerate and settle in sequence, with shorter result holds and configurable coin effects. Seven new controls add pacing, outcome mix, cabinet finishes, accent lighting, render quality and handle movement. Fixed and close cameras join the existing orbits. Saved settings carry over. Native visual review and physical performance verification remain required before release.
+Independent outcomes replace scheduled jackpots and guaranteed wins. Reels accelerate and settle in sequence, with shorter result holds and configurable coin effects. Eight new controls add pacing, outcome mix, cabinet finishes, accent lighting, render quality, handle movement and background focus. The lounge now opens into a furnished room with recessed panels, coves and warm local lighting. Fixed and close cameras join the existing orbits. Saved settings carry over. Native visual review and physical performance verification remain required before release.
 
 ## 1.1.0
 

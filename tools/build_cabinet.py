@@ -2,6 +2,8 @@
 
 import argparse
 import math
+import json
+import struct
 from pathlib import Path
 import sys
 
@@ -468,21 +470,30 @@ box(
 # Both environments are modeled geometry. Static objects are merged by material.
 environment_start = set(bpy.data.objects)
 box("Lounge floor", (0, 0, -0.018), (8, 10, 0.025), floor_mat, 0.001)
-box("Velvet wall", (0, 1.12, 1.7), (8, 0.09, 3.5), velvet, 0.015)
-for x in (-2.2, -1.65, -1.1, -0.55, 0, 0.55, 1.1, 1.65, 2.2):
-    box("Padded wall panel", (x, 1.055, 1.6), (0.50, 0.055, 2.9), velvet, 0.035)
-    tube(
-        "Wall brass bead",
-        [(x - 0.265, 1.015, 0.10), (x - 0.265, 1.015, 3.1)],
-        0.0018,
-        trim,
-    )
+walnut = material("Lounge walnut", (0.16, 0.075, 0.032), .12, .38)
+limestone = material("Lounge limestone", (0.28, 0.20, 0.13), 0, .64)
+linen = material("Lounge woven panels", (0.12, 0.072, 0.041), 0, .8)
+reveal = material("Lounge champagne reveal", (.48, .31, .14), .82, .28)
+cove = material("Lounge cove", (1, .60, .25), 0, .42, .65)
+# Open sightlines reveal the cabinet rows, chandeliers and seating beyond the player.
+box("Rear wall", (0, 7.3, 1.65), (10, .18, 3.3), limestone, .025)
+box("Recessed ceiling", (0, 3.0, 3.25), (9.5, 10, .12), walnut, .018)
 for side in (-1, 1):
-    x = side * 1.02
-    cylinder("Sconce stem", (x, 0.92, 1.35), 0.015, 0.48, trim)
-    for z in (1.15, 1.55):
-        globe = sphere("Frosted sconce globe", (x, 0.92, z), 0.072, warm)
-        globe.scale = (0.68, 0.68, 1)
+    box("Side wall", (side * 4.4, 3.0, 1.6), (.14, 10, 3.2), limestone, .02)
+    for y in (-.2, 1.8, 3.8, 5.8):
+        box("Walnut pilaster", (side * 4.30, y, 1.6), (.17, .24, 3.15), walnut, .012)
+        box("Brass pilaster inlay", (side * 4.20, y, 1.6), (.018, .055, 2.94), reveal, .004)
+        box("Soft recessed wall panel", (side * 4.28, y + .92, 1.52), (.10, 1.55, 2.50), linen, .045)
+    box("Continuous side cove", (side * 4.18, 3.0, 3.09), (.032, 9.8, .035), cove, .007)
+    box("Recessed ceiling trim", (side * 3.93, 3.0, 3.16), (.08, 9.8, .07), reveal, .008)
+    for y in (1.0, 4.0):
+        box("Floor border stone", (side * 3.80, y, .003), (.16, 2.6, .008), limestone, .001)
+for x in (-3.4, -1.7, 0, 1.7, 3.4):
+    box("Rear walnut frame", (x, 7.16, 1.60), (1.5, .12, 2.78), walnut, .025)
+    box("Rear textured inset", (x, 7.075, 1.60), (1.32, .06, 2.58), linen, .02)
+    for edge in (-.68, .68):
+        box("Rear brass reveal", (x + edge, 7.02, 1.60), (.018, .018, 2.62), reveal, .003)
+    box("Recessed panel wash", (x, 7.01, 2.92), (1.34, .025, .025), cove, .004)
 
 
 shadow_material = material("Contact shadow", (0, 0, 0), 0, 1, alpha=0.5)
@@ -512,12 +523,44 @@ lounge_objects = set(bpy.data.objects) - environment_start
 for obj in lounge_objects:
     obj.name = "Lounge_" + obj.name
 
+cabinet_scene = bpy.context.scene
 casino_start = set(bpy.data.objects)
 casino_source = ROOT / "build/casino_environment.glb"
 if not casino_source.exists():
-    raise RuntimeError("Run tools/build_casino.py in Blender before building cabinet models")
+    # Reuse the committed baked room when only rebuilding the cabinet or lounge.
+    source = ROOT / "assets/models/classic_atrium.glb"
+    raw = source.read_bytes()
+    size = struct.unpack_from("<I", raw, 12)[0]
+    cached = json.loads(raw[20:20 + size])
+    cached["nodes"] = [node for node in cached["nodes"]
+        if node.get("name", "").startswith("Casino_")]
+    cached["scenes"] = [{"name": "Scene", "nodes": list(range(len(cached["nodes"])))}]
+    cached["scene"] = 0
+    encoded = json.dumps(cached, separators=(",", ":")).encode()
+    encoded += b" " * (-len(encoded) % 4)
+    remaining = raw[20 + size:]
+    casino_source.parent.mkdir(parents=True, exist_ok=True)
+    casino_source.write_bytes(struct.pack("<III", 0x46546C67, 2,
+        20 + len(encoded) + len(remaining)) + struct.pack("<II", len(encoded), 0x4E4F534A)
+        + encoded + remaining)
 bpy.ops.import_scene.gltf(filepath=str(casino_source))
 casino_objects = set(bpy.data.objects) - casino_start
+for obj in casino_objects:
+    if obj.name not in cabinet_scene.objects:
+        cabinet_scene.collection.objects.link(obj)
+bpy.context.window.scene = cabinet_scene
+# Reuse the baked machines, chairs and chandeliers for the furnished private lounge.
+for obj in list(casino_objects):
+    if obj.type != "MESH" or not obj.data.materials:
+        continue
+    surface = obj.data.materials[0].name
+    if any(part in surface for part in ("Graphite cabinet", "Original reel displays",
+            "Recessed black glass", "Brushed champagne bronze", "Oxblood leather", "Warm cove glow")):
+        furnished = obj.copy()
+        furnished.data = obj.data.copy()
+        bpy.context.collection.objects.link(furnished)
+        furnished.name = "Lounge_" + obj.name
+        lounge_objects.add(furnished)
 
 # One static renderable per material keeps rows of scenery inexpensive on TV GPUs.
 for label, objects in (("Lounge", lounge_objects), ("Casino", casino_objects)):
@@ -549,7 +592,7 @@ cylinder("Beacon silver band", (0, 0.02, 1.754), 0.053, 0.006, chrome)
 # Keep moving parts separate from static cabinet batches.
 if not args.fullscreen:
     groups = {}
-    for obj in list(bpy.data.objects):
+    for obj in list(bpy.context.scene.objects):
         if (
             obj.name.startswith(("Reel_", "Printed reel ", "Lounge_", "Casino_"))
             or obj.parent == pivot
@@ -623,7 +666,7 @@ if args.fullscreen:
     visible_width = visible_height * 16 / 9
     original_width = window_width - 0.025
     stretch = visible_width / original_width
-    for obj in list(bpy.data.objects):
+    for obj in list(bpy.context.scene.objects):
         if obj.name.startswith("Reel_"):
             obj.location.x *= stretch
         elif obj.name.startswith("Printed reel "):
@@ -654,9 +697,6 @@ bpy.ops.export_scene.gltf(
     export_normals=True,
     export_tangents=False,
 )
-import json
-import struct
-
 raw = destination.read_bytes()
 json_size = struct.unpack_from("<I", raw, 12)[0]
 model = json.loads(raw[20 : 20 + json_size])

@@ -1,6 +1,8 @@
 # Screenshots
 
-## Slot Vision 1.2.0
+## Earlier Slot Vision 1.2.0 candidate
+
+These images precede the lounge and background focus refinement. A new native review is pending.
 
 These native Google TV API 34 emulator captures show the signed version 1.2.0 code 3 candidate. The display is 1920 by 1080. The default scene uses a 1280 by 720 render surface, with adaptive internal resolution. Capture dimensions alone do not establish physical TV resolution or frame rate.
 

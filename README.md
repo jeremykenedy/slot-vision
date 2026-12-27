@@ -80,9 +80,9 @@ Open Slot Vision from the TV app launcher, select **Preview screensaver**, and u
 | Outcomes | Independent reels, occasional wins or frequent wins | [Configuration](docs/CONFIGURATION.md) |
 | Pacing | Brief, balanced or cinematic pauses with optional coin effects | [Configuration](docs/CONFIGURATION.md) |
 | Materials | Five cabinet finishes, six accent colors and seasonal artwork | [Configuration](docs/CONFIGURATION.md) |
-| Camera | Gentle or wide orbit, fixed front or close orbit | [Configuration](docs/CONFIGURATION.md) |
+| Camera | Gentle or wide orbit, fixed front or close orbit, with optional background focus | [Configuration](docs/CONFIGURATION.md) |
 | Rendering | Adaptive HD, fixed HD or Full HD | [Verification](docs/VERIFICATION.md) |
-| Remote controls | Fourteen saved settings with Random choices | [Settings contract](docs/CONFIGURATION.md) |
+| Remote controls | Fifteen saved settings with Random choices | [Settings contract](docs/CONFIGURATION.md) |
 
 ## Configuration
 
@@ -120,7 +120,7 @@ Host developers: [integration contract](docs/INTEGRATION.md).
 
 ## Screenshots
 
-Slot Vision 1.2.0 on a Google TV API 34 emulator. Display captures are 1920 by 1080. [See the gallery and capture details](docs/SCREENSHOTS.md).
+Earlier Slot Vision 1.2.0 candidate before the lounge refinement, captured on a Google TV API 34 emulator. Display captures are 1920 by 1080. [See the gallery and capture details](docs/SCREENSHOTS.md).
 
 <table>
   <tr>
