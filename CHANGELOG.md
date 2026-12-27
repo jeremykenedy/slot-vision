@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+Independent outcomes replace scheduled jackpots and guaranteed wins. Reels accelerate and settle in sequence, with shorter result holds and configurable coin effects. Seven new controls add pacing, outcome mix, cabinet finishes, accent lighting, render quality and handle movement. Fixed and close cameras join the existing orbits. Saved settings carry over. Native visual review and physical performance verification remain required before release.
+
 ## 1.1.0
 
 All three cabinets now pull the handle to start each spin. Loading and skipped frames no longer advance the scene past the first pull. Fullscreen mode keeps its uninterrupted reel view.

@@ -37,12 +37,42 @@ public final class ReelRoundTest {
   }
 
   @Test
-  public void everyWinHasCoinsAndLargerPayoutsHaveLargerBoundedBursts() {
-    ReelRound jackpot = new ReelRound(1, 0, 3, 3);
-    assertTrue(jackpot.jackpot());
-    assertEquals(192, jackpot.celebrationCoinCount());
-    assertTrue(new ReelRound(1, 0, 3, 3).payout > 0);
-    assertEquals(100, ReelRound.payout(jackpot.stops, 3));
+  public void independentOutcomesIncludeLossesAndRareJackpotsWithoutScheduledWins() {
+    for (int columns : new int[] {3, 5}) {
+      for (int rows : new int[] {3, 5}) {
+        for (String mix : new String[] {"natural", "mixed", "celebration"}) {
+          int wins = 0;
+          int scheduledLosses = 0;
+          int jackpots = 0;
+          for (int round = 0; round < 12000; round++) {
+            ReelRound current = new ReelRound(22, round, columns, rows, mix);
+            assertEquals(current.payout, ReelRound.payout(current.stops, rows));
+            assertArrayEquals(current.stops, new ReelRound(22, round, columns, rows, mix).stops);
+            if (current.payout > 0) wins++;
+            else if (round % 12 == 0) scheduledLosses++;
+            if (current.jackpot()) {
+              jackpots++;
+              assertEquals(96, current.celebrationCoinCount());
+              assertEquals(4, current.celebrationDuration(), 0);
+            } else {
+              assertEquals(ReelRound.coinCount(current.payout), current.celebrationCoinCount());
+              if (current.payout == 0) assertEquals(0, current.celebrationDuration(), 0);
+              else
+                assertTrue(
+                    current.celebrationDuration() >= 1 && current.celebrationDuration() <= 3);
+            }
+          }
+          assertTrue(wins > 0 && wins < 9000);
+          assertTrue(scheduledLosses > 0);
+          if (columns == 3) assertTrue(jackpots > 0);
+          if (mix.equals("natural")) assertTrue(wins < 800);
+          else if (mix.equals("mixed")) assertTrue(wins > 1800 && wins < 3600);
+          else assertTrue(wins > 5000 && wins < 7500);
+        }
+      }
+    }
+    assertArrayEquals(
+        new ReelRound(22, 0, 3, 3).stops, new ReelRound(22, 0, 3, 3, "natural").stops);
     assertEquals(0, ReelRound.coinCount(0));
     assertEquals(0, ReelRound.coinCount(-1));
     assertTrue(ReelRound.coinCount(1) > 0);
@@ -51,60 +81,30 @@ public final class ReelRoundTest {
   }
 
   @Test
-  public void jackpotShowersLastTenSecondsAndFinishBeforeTheNextSpinAtEverySpeed() {
+  public void stagedReelsMoveForwardAndLandExactlyOnTheScoredSymbolsAtAllSpeeds() {
     for (int columns : new int[] {3, 5}) {
-      ReelRound jackpot = new ReelRound(1, 0, columns, 3);
-      assertEquals(10, jackpot.celebrationDuration(), 0);
-      for (float speed : new float[] {.65f, 1f, 1.35f})
-        assertTrue(
-            ReelRound.roundDuration(columns, speed)
-                > ReelRound.settledAt(columns) / speed + jackpot.celebrationDuration());
-    }
-    boolean smallWin = false;
-    boolean largeWin = false;
-    boolean loss = false;
-    for (int round = 1; round < 100; round++) {
-      ReelRound current = new ReelRound(8, round, 5, 5);
-      if (current.payout == 0) {
-        assertEquals(0, current.celebrationDuration(), 0);
-        loss = true;
-      } else if (!current.jackpot()) {
-        assertEquals(ReelRound.coinCount(current.payout), current.celebrationCoinCount());
-        assertTrue(current.celebrationDuration() >= 1.5);
-        assertTrue(current.celebrationDuration() <= 6);
-        smallWin |= current.celebrationDuration() < 6;
-        largeWin |= current.celebrationDuration() == 6;
-      }
-    }
-    assertTrue(smallWin && largeWin && loss);
-  }
-
-  @Test
-  public void spinsSettleExactlyOnTheSymbolsUsedToCalculateThePayout() {
-    for (int columns : new int[] {3, 5})
       for (int rows : new int[] {3, 5}) {
-        int wins = 0;
         for (int round = 0; round < 80; round++) {
           ReelRound previous = new ReelRound(22, round - 1, columns, rows);
           ReelRound current = new ReelRound(22, round, columns, rows);
           assertEquals(rows == 5 ? 16 : 8, current.sectors);
-          assertEquals(ReelRound.payout(current.stops, rows), current.payout);
-          boolean allSeven = true;
-          for (int stop : current.stops) allSeven &= stop % 8 == 5;
-          assertEquals(allSeven, current.jackpot());
-          if (current.payout > 0) wins++;
           for (int reel = 0; reel < columns; reel++) {
-            assertEquals(previous.stops[reel], current.position(previous, 0, reel), 0);
-            assertEquals(
-                current.stops[reel],
-                current.position(previous, ReelRound.settledAt(columns), reel) % current.sectors,
-                .000001);
-            assertEquals(
-                current.position(previous, 7, reel), current.position(previous, 11, reel), 0);
-            assertTrue(current.position(previous, 1, reel) > current.position(previous, .5, reel));
+            assertEquals(previous.stops[reel], current.position(previous, -1, reel), 0);
+            double last = current.position(previous, 0, reel);
+            for (int frame = 0; frame < 180; frame++) {
+              double position = current.position(previous, frame / 30.0, reel);
+              assertTrue(position >= last);
+              last = position;
+            }
+            assertEquals(current.stops[reel], last % current.sectors, .000001);
+            assertEquals(last, current.position(previous, 11, reel), 0);
           }
+          for (float speed : new float[] {.65f, 1f, 1.35f})
+            assertTrue(
+                ReelRound.roundDuration(columns, speed)
+                    > ReelRound.settledAt(columns) / speed + current.celebrationDuration());
         }
-        assertTrue(wins > 10);
       }
+    }
   }
 }

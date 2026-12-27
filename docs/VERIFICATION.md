@@ -1,5 +1,9 @@
 # Verification
 
+## 1.2.0, code 3 candidate
+
+Local tests, 100% JVM line and branch coverage, 100% installer statement and branch coverage, Spotless, source privacy, documentation links and XML checks passed. Outcome tests exercised 144,000 spins across all tested dimensions and mix choices. Stopping tests checked smooth forward movement and agreement with the payout symbols. The signed candidate requires native visual review, saved preference checks, current screenshots and physical frame pacing verification before publication. The older device evidence below applies to those older builds.
+
 ## 1.1.0, code 2
 
 All three cabinets, all three fullscreen views and Settings were captured on a Google TV API 34 emulator. Screen recordings showed the handle moving before the reels. Two signed 1.0.0 installs updated in place with all seven saved choices preserved. On an API 28 Fire TV, three unrecorded Classic lounge windows of 126 SurfaceFlinger presentation timestamps each measured 30 FPS rounded. The renderer targets 1280x720. These short windows do not measure native 1080p or sustained thermal performance.

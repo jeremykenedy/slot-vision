@@ -10,10 +10,29 @@ The app-owned provider is `content://com.jeremykenedy.reelatrium.settings`. Quer
 | season | atrium, spring, summer, autumn, winter, random | atrium |
 | speed | relaxed, natural, lively, random | natural |
 | brightness | dim, cinematic, bright, random | cinematic |
-| camera | gentle, wide, random | gentle |
+| camera | gentle, wide, fixed, close, random | gentle |
 | background | lounge, casino, random | lounge |
 | view | cabinet, fullscreen, random | cabinet |
+| cadence | brisk, balanced, cinematic, random | brisk |
+| outcomes | natural, mixed, celebration, random | natural |
+| celebration | subtle, full, off, random | subtle |
+| finish | original, champagne, platinum, obsidian, rose, random | original |
+| accent | season, teal, sapphire, ruby, amber, violet, random | season |
+| quality | adaptive, hd, fullhd, random | adaptive |
+| lever | natural, short, off, random | natural |
 
-Changes apply when the scene next starts. Random resolves independently for the selected setting. Cabinet mode keeps a continuous slow drift. Fullscreen mode fills the display with the spinning reels, without a cabinet, scenery or fixed overlay. The cabinet camera follows an approximately 90 second front orbit with independent horizontal and vertical drift. Brightness scales the cabinet lighting. Seasonal themes change cabinet lighting and metal colors. Classic uses traditional BAR and 7 artwork; palace and garden use seasonal symbols. Classic pays the center horizontal line. Palace pays three horizontal and two V shaped lines. Garden pays five horizontal lines. Matching symbols from the leftmost reel trigger simulated payouts and proportional coin bursts, with up to 64 instances for ordinary wins and up to 192 for jackpots. Jackpot showers continually replenish coins for ten seconds; smaller wins have shorter showers. The first round and every twelfth round show a jackpot; at least every third round shows a win. These are decorative outcomes without stored currency, wagers or purchases.
+Changes apply when the scene next starts. Random resolves independently for each selected setting. Existing choices carry over without writing replacement defaults.
+
+**Pause between rounds** controls the result hold. Brisk waits about 0.65 seconds after a loss, Balanced two seconds and Cinematic four seconds. Winning effects can extend this hold until the shower finishes. A natural speed cabinet spin pulls the handle, rotates the reels and stops them in sequence in about 4.4 seconds for Classic or 4.9 seconds for five reels. A skipped frame can advance the scene by up to half a second, so a brief GPU stall does not make the reel motion crawl.
+
+**Outcome mix** starts with independent random reel stops. There are no scheduled jackpots or guaranteed wins. Occasional wins adds a matching result on about one spin in five, and Frequent wins on about one spin in two. Independently matching stops can win too. These remain decorative outcomes without wagers, money, purchases or a stored balance. Classic pays the center horizontal line. Palace pays three horizontal and two V shaped lines. Garden pays five horizontal lines.
+
+**Winning effects** offers up to 24 coins in Subtle, up to 96 on a jackpot in Full, or no effects with Off. Jackpot showers last up to four seconds. Other wins last one to three seconds. Subtle caps active emission at 1.7 seconds. The effects use instanced three dimensional coin geometry.
+
+**Cabinet finish** changes the reflective trim to original seasonal metal, champagne gold, brushed platinum, obsidian or rose gold. **Accent lighting** follows the seasonal theme or uses teal, sapphire, ruby, amber or violet. The cabinet continues to use its modeled beveled surfaces, material textures and environment reflections. Seasonal artwork and camera settings apply independently.
+
+**Camera movement** offers gentle or wide orbit, fixed front and close orbit. Fullscreen mode uses reel geometry and a slow whole frame drift. **Handle movement** chooses a full pull, a shorter pull or no handle motion. Reels start at the bottom of an enabled pull.
+
+**Render quality** defaults to Adaptive HD. Its 1280 by 720 surface can reduce internal rendering scale to 70% when the GPU is busy. Fixed HD keeps that surface at full internal scale. Full HD uses a 1920 by 1080 surface and needs more GPU capacity. Target pacing remains 30 frames per second. Resolution choices are options, not a claim that a particular TV achieves that rate.
 
 Integration identity: ID `slot-vision`, package `com.jeremykenedy.reelatrium`, dream `com.jeremykenedy.reelatrium/.ReelAtriumDreamService`, settings `com.jeremykenedy.reelatrium/.SettingsActivity`, minimum API 23. Release assets are `slot-vision.apk` and `slot-vision.apk.sha256` in `jeremykenedy/slot-vision`.

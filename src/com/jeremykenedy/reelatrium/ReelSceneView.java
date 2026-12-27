@@ -87,6 +87,15 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
   private float speed;
   private float lighting;
   private boolean wideCamera;
+  private boolean fixedCamera;
+  private boolean closeCamera;
+  private String outcomeMix;
+  private String cabinetFinish;
+  private String accentColor;
+  private String handleMotion;
+  private String celebration;
+  private double pause;
+  private double roundStarted;
   private boolean running;
   private boolean destroyed;
   private boolean loading;
@@ -247,7 +256,7 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     if (!renderer.beginFrame(swapChain, frameTimeNanos)) return;
     // Shader warm-up can take longer than a complete pull on the first frame.
     if (!loading && lastFrameNanos != 0)
-      seconds += Math.min(.1, (frameTimeNanos - lastFrameNanos) * 1e-9);
+      seconds += Math.min(.5, (frameTimeNanos - lastFrameNanos) * 1e-9);
     lastFrameNanos = frameTimeNanos;
     animateReels(seconds);
     if (fullscreen) {
@@ -255,14 +264,15 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
       double y = 1.035 + fullscreenCamera.y(seconds);
       camera.lookAt(x, y, 3.2, x, y, 0, 0, 1, 0);
     } else {
-      double yaw = .26 + Math.sin(seconds * .07) * (wideCamera ? .44 : .30);
-      double distance = 3.2 + Math.sin(seconds * .043) * .025;
+      double yaw = fixedCamera ? 0 : .16 + Math.sin(seconds * .09) * (wideCamera ? .37 : .18);
+      double distance = closeCamera ? 2.65 : 3.2;
+      double drift = fixedCamera ? 0 : 1;
       camera.lookAt(
           Math.sin(yaw) * distance,
-          1.08 + Math.sin(seconds * .051) * .025,
+          1.08 + drift * Math.sin(seconds * .051) * .025,
           Math.cos(yaw) * distance,
-          Math.sin(seconds * .047) * .08,
-          .94 + Math.sin(seconds * .037) * .015,
+          drift * Math.sin(seconds * .047) * .08,
+          .94 + drift * Math.sin(seconds * .037) * .015,
           0,
           0,
           1,
@@ -282,16 +292,35 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     speed = ReelOptions.speed(selected[2]);
     lighting = ReelOptions.light(selected[3]);
     wideCamera = "wide".equals(selected[4]);
+    fixedCamera = "fixed".equals(selected[4]);
+    closeCamera = "close".equals(selected[4]);
+    pause = "cinematic".equals(selected[7]) ? 4 : "balanced".equals(selected[7]) ? 2 : .65;
+    outcomeMix = selected[8];
+    celebration = selected[9];
+    cabinetFinish = selected[10];
+    accentColor = selected[11];
+    handleMotion = selected[13];
+    boolean fullhd = "fullhd".equals(selected[12]);
+    View.DynamicResolutionOptions resolution = new View.DynamicResolutionOptions();
+    resolution.enabled = "adaptive".equals(selected[12]);
+    resolution.homogeneousScaling = true;
+    resolution.minScale = .7f;
+    resolution.maxScale = 1;
+    resolution.sharpness = .65f;
+    resolution.quality = View.QualityLevel.MEDIUM;
+    view.setDynamicResolutionOptions(resolution);
     if (indirectLight != null) indirectLight.setIntensity(8000f * lighting);
     int key = engine.getLightManager().getInstance(keyEntity);
     engine.getLightManager().setIntensity(key, 16000f * lighting);
     activeGame = selected[0];
     casino = "casino".equals(selected[5]);
     fullscreen = "fullscreen".equals(selected[6]);
-    uiHelper.setDesiredSize(1280, 720);
+    uiHelper.setDesiredSize(fullhd ? 1920 : 1280, fullhd ? 1080 : 720);
     view.setPostProcessingEnabled(true);
     updateProjection();
-    roundNumber = Long.MIN_VALUE;
+    roundNumber = -1;
+    currentRound = null;
+    roundStarted = 0;
     reelSectors = "garden".equals(selected[0]) ? 16 : 8;
     loadModel(
         "models/" + (fullscreen ? "fullscreen_" : "") + selected[0] + "_atrium.glb", selected[1]);
@@ -388,20 +417,41 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
 
   private void animateReels(double seconds) {
     int columns = ReelOptions.columns(activeGame);
-    double delay = lever == 0 ? 0 : ReelRound.ENGAGE;
-    double duration = ReelRound.roundDuration(columns, speed) + delay;
-    long round = (long) Math.floor(seconds / duration);
-    double elapsed = seconds - round * duration;
-    double phase = Math.max(0, elapsed - delay) * speed;
-    if (round != roundNumber) {
-      previousRound = new ReelRound(roundSeed, round - 1, columns, ReelOptions.rows(activeGame));
-      currentRound = new ReelRound(roundSeed, round, columns, ReelOptions.rows(activeGame));
-      roundNumber = round;
+    double delay = lever == 0 || "off".equals(handleMotion) ? 0 : ReelRound.ENGAGE;
+    double elapsed = seconds - roundStarted;
+    double effectDuration =
+        currentRound == null || "off".equals(celebration)
+            ? 0
+            : "subtle".equals(celebration)
+                ? Math.min(1.7, currentRound.celebrationDuration())
+                : currentRound.celebrationDuration();
+    double duration =
+        delay + ReelRound.settledAt(columns) / speed + Math.max(pause, effectDuration + .2);
+    if (currentRound == null || elapsed >= duration) {
+      previousRound =
+          currentRound == null
+              ? new ReelRound(roundSeed, -1, columns, ReelOptions.rows(activeGame), outcomeMix)
+              : currentRound;
+      currentRound =
+          new ReelRound(
+              roundSeed, ++roundNumber, columns, ReelOptions.rows(activeGame), outcomeMix);
+      roundStarted = seconds;
+      elapsed = 0;
     }
+    double phase = Math.max(0, elapsed - delay) * speed;
     TransformManager transforms = engine.getTransformManager();
     transforms.openLocalTransformTransaction();
     if (lever != 0) {
-      Matrix.setRotateM(rotation, 0, (float) ReelRound.leverAngle(elapsed), 1, 0, 0);
+      Matrix.setRotateM(
+          rotation,
+          0,
+          (float)
+              ("off".equals(handleMotion)
+                  ? 0
+                  : ReelRound.leverAngle(elapsed) * ("short".equals(handleMotion) ? .6 : 1)),
+          1,
+          0,
+          0);
       Matrix.multiplyMM(transform, 0, leverRest, 0, rotation, 0);
       transforms.setTransform(lever, transform);
     }
@@ -420,13 +470,22 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
     if (coins != null)
       coins.update(
           celebrationAge,
-          currentRound.celebrationCoinCount(),
-          currentRound.celebrationDuration(),
-          round,
+          "off".equals(celebration)
+              ? 0
+              : "subtle".equals(celebration)
+                  ? Math.min(24, currentRound.celebrationCoinCount())
+                  : currentRound.celebrationCoinCount(),
+          "subtle".equals(celebration)
+              ? Math.min(1.7, currentRound.celebrationDuration())
+              : currentRound.celebrationDuration(),
+          roundNumber,
           fullscreen);
     if (beacon != null) {
       float pulse =
-          currentRound.jackpot() && celebrationAge >= 0 && celebrationAge < 10
+          !"off".equals(celebration)
+                  && currentRound.jackpot()
+                  && celebrationAge >= 0
+                  && celebrationAge < currentRound.celebrationDuration()
               ? Math.max(0f, (float) Math.sin(celebrationAge * 9))
               : 0f;
       beacon.setParameter("emissiveFactor", pulse * 12f, pulse * .04f, pulse * .01f);
@@ -452,6 +511,15 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
       trim = new float[] {.91f, .92f, .95f};
       accent = new float[] {.17f, .55f, 1f};
     }
+    if ("champagne".equals(cabinetFinish)) trim = new float[] {.82f, .65f, .38f};
+    if ("platinum".equals(cabinetFinish)) trim = new float[] {.73f, .77f, .83f};
+    if ("obsidian".equals(cabinetFinish)) trim = new float[] {.065f, .075f, .09f};
+    if ("rose".equals(cabinetFinish)) trim = new float[] {.82f, .47f, .38f};
+    if ("teal".equals(accentColor)) accent = new float[] {.04f, .72f, .55f};
+    if ("sapphire".equals(accentColor)) accent = new float[] {.04f, .23f, .95f};
+    if ("ruby".equals(accentColor)) accent = new float[] {.9f, .025f, .07f};
+    if ("amber".equals(accentColor)) accent = new float[] {1f, .45f, .035f};
+    if ("violet".equals(accentColor)) accent = new float[] {.5f, .08f, .95f};
     TextureSampler sampler =
         new TextureSampler(
             TextureSampler.MinFilter.LINEAR_MIPMAP_LINEAR,
@@ -468,6 +536,8 @@ public final class ReelSceneView extends SurfaceView implements Choreographer.Fr
         material.setParameter("baseColorMap", seasonAtlas, sampler);
       if (name.startsWith("Trim") && trim != null)
         material.setParameter("baseColorFactor", trim[0], trim[1], trim[2], 1f);
+      if (name.startsWith("Trim") && !"original".equals(cabinetFinish))
+        material.setParameter("roughnessFactor", "platinum".equals(cabinetFinish) ? .3f : .2f);
       if (name.startsWith("Accent"))
         material.setParameter("emissiveFactor", accent[0] * 3f, accent[1] * 3f, accent[2] * 3f);
     }
