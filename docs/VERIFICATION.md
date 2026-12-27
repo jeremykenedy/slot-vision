@@ -1,5 +1,11 @@
 # Verification
 
+## 1.2.1, code 16
+
+The signed APK updated code 3 in place on Google TV API 34. Settings and Preview opened, and two warmed captures showed changed reel positions. Deployment checks identified existing code 8 and code 15 installations using the same signing identity. This patch raises the release code above both without changing runtime code, models, textures, permissions or the bundled preview.
+
+The built metadata gate accepts code 16 and rejects earlier codes, incorrect package/version values and unreadable metadata. CI invokes this gate on its built APK. The previous release's physical performance and full option matrix limits remain applicable. [Current captures](SCREENSHOTS.md#slot-vision-121) show this metadata-only patch.
+
 ## 1.2.0, code 3
 
 The signed app opened Settings and Preview on Google TV API 34. Two warmed default lounge captures show changed reel positions. A second preview used bright lighting, close orbit, casino surroundings, occasional wins, platinum trim, sapphire accents and sharp focus. The provider read back all 15 choices, and the original settings were restored after the test. [Current captures](SCREENSHOTS.md#slot-vision-120) show the tested lounge, casino variant and settings.

@@ -111,6 +111,7 @@ Host tests enforce 100% line and branch coverage for `ReelOptions`, `ReelRound` 
 - [Verification and screenshot provenance](docs/VERIFICATION.md)
 - [Releasing](docs/RELEASING.md)
 - [Screenshot gallery](docs/SCREENSHOTS.md)
+- [1.2.1 upgrade fix](docs/releases/v1.2.1.md)
 - [1.2.0 release notes](docs/releases/v1.2.0.md)
 - [1.1.0 release notes](docs/releases/v1.1.0.md)
 - [1.0.0 release notes](docs/releases/v1.0.0.md)
@@ -120,15 +121,13 @@ Host developers: [integration contract](docs/INTEGRATION.md).
 
 ## Screenshots
 
-Slot Vision 1.2.0 on a Google TV API 34 emulator. Display captures are 1920 by 1080. [See the gallery and capture details](docs/SCREENSHOTS.md).
+Slot Vision 1.2.1 on a Google TV API 34 emulator. Display captures are 1920 by 1080. The visual runtime is unchanged from 1.2.0. [Gallery and capture details](docs/SCREENSHOTS.md).
 
-<table>
-  <tr>
-    <td><img src="art/screenshots/classic-preview-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 Classic cabinet in the native preview"></td>
-    <td><img src="art/screenshots/platinum-casino-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 platinum cabinet and sapphire lighting in the casino"></td>
-    <td><img src="art/screenshots/settings-1.2.0-api34-1920.png" alt="Slot Vision 1.2.0 native remote settings"></td>
-  </tr>
-</table>
+<table><tr>
+<td><img src="art/screenshots/classic-preview-1.2.1-api34-1920.png" alt="Slot Vision 1.2.1 lounge preview"></td>
+<td><img src="art/screenshots/classic-motion-1.2.1-api34-1920.png" alt="Later Slot Vision 1.2.1 frame with changed reel positions"></td>
+<td><img src="art/screenshots/settings-1.2.1-api34-1920.png" alt="Slot Vision 1.2.1 native settings"></td>
+</tr></table>
 
 ## License
 

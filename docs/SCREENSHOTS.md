@@ -1,6 +1,20 @@
 # Screenshots
 
+## Slot Vision 1.2.1
+
+Native Google TV API 34 captures from the signed code 16 build after an in-place update over code 3. Settings and Preview opened, and the warmed frames show changed reel positions. The display is 1920 by 1080. Runtime code, scene assets and the bundled thumbnail remain unchanged from 1.2.0.
+
+<table><tr>
+<td><img src="../art/screenshots/classic-preview-1.2.1-api34-1920.png" alt="Version 1.2.1 lounge preview"></td>
+<td><img src="../art/screenshots/classic-motion-1.2.1-api34-1920.png" alt="Later version 1.2.1 reel positions"></td>
+<td><img src="../art/screenshots/settings-1.2.1-api34-1920.png" alt="Version 1.2.1 native settings"></td>
+</tr></table>
+
+[Capture provenance](../art/screenshots/capture-provenance.json) records the tested APK and frame hashes. These emulator checks do not measure physical TV frame pacing or test every option combination.
+
 ## Slot Vision 1.2.0
+
+The following captures document the preceding release. [Original provenance](../art/screenshots/capture-provenance-1.2.0.json).
 
 Native captures from the signed Slot Vision 1.2.0 code 3 build on Google TV API 34. The display is 1920 by 1080. The default render surface is 1280 by 720 with adaptive internal scaling. Capture dimensions do not measure physical TV resolution or frame pacing.
 
@@ -11,7 +25,7 @@ Native captures from the signed Slot Vision 1.2.0 code 3 build on Google TV API 
 
 The alternate preview used bright lighting, close orbit, the casino background, occasional wins, platinum trim, sapphire accents and sharp focus. The provider read back those choices, and the previous settings were restored after the check. The two default lounge captures show changed reel positions. They do not establish sustained frame pacing or coverage of every setting combination.
 
-[Verification](VERIFICATION.md) records the boundaries. [Capture provenance](../art/screenshots/capture-provenance.json) identifies the tested APK and image hashes. The release rebuild changes the bundled preview only. Its DEX and cabinet assets are compared against the native tested build.
+[Verification](VERIFICATION.md) records the boundaries. [Original capture provenance](../art/screenshots/capture-provenance-1.2.0.json) identifies the tested APK and image hashes. The release rebuild changes the bundled preview only. Its DEX and cabinet assets are compared against the native tested build.
 
 ## Earlier 1.1.0 views
 

@@ -24,6 +24,8 @@ jobs:
         run: bash test.sh
       - name: Build unsigned review APK
         run: UNSIGNED=1 bash build.sh
+      - name: Check in-place upgrade version
+        run: python3 scripts/check-release-code.py
       - name: Check packaged privacy contract
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions build/slot-vision.apk > build/permissions.txt

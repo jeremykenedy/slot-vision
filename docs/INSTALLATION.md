@@ -1,5 +1,7 @@
 # Installation
 
+Version 1.2.1 uses Android version code 16. It supports in-place updates over the published 1.0.0, 1.1.0 and 1.2.0 releases and earlier same-signer installs using codes 8 or 15. Keep the app installed and use the signed update with `adb install -r` to retain preferences. Android blocked the lower code 3 in 1.2.0 on those higher-code installations. [Upgrade details](releases/v1.2.1.md).
+
 Enable ADB debugging using the TV's own developer settings, connect ADB and use an explicit device serial. The installer lists only authorized devices and requires a choice when several are connected.
 
 ```sh

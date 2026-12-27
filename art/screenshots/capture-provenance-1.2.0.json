@@ -1,0 +1,39 @@
+{
+  "apk_sha256": "7384c833002528198e914764a96d599363ac9f4cfcaa6e148ad0238d1169905e",
+  "version": "1.2.0",
+  "code": 3,
+  "device": "Google TV API 34 emulator",
+  "display": "1920x1080",
+  "internal_render": "1280x720 surface with adaptive internal scale",
+  "captures": [
+    {
+      "file": "classic-preview-1.2.0-api34-1920.png",
+      "sha256": "b2b60572aa2a192d7a66b2acec506b5c2bd47b524720a00ce301263a703df048",
+      "bytes": 1619689
+    },
+    {
+      "file": "classic-motion-1.2.0-api34-1920.png",
+      "sha256": "19f10a2edb8547d0dd793774c861dea29dd86b87eb6bca21b29fe324c27318de",
+      "bytes": 1632553
+    },
+    {
+      "file": "platinum-casino-1.2.0-api34-1920.png",
+      "sha256": "e103f928ced6f4a0f16973f57b5d43b065d2696bbae1bf10b0cb88a1f4dbfa47",
+      "bytes": 1667134
+    },
+    {
+      "file": "settings-1.2.0-api34-1920.png",
+      "sha256": "bd69a08ee253cc6ad266dfba99a840daa6f81717de2024bb34d2dffc9da5be41",
+      "bytes": 104785
+    }
+  ],
+  "checks": [
+    "Default lounge preview and later frame show changed reels",
+    "Platinum, sapphire, bright, close, casino and sharp settings read back",
+    "Previous settings restored after the alternate preview"
+  ],
+  "limits": [
+    "Physical Fire TV frame pacing not measured for 1.2.0",
+    "Complete option combination matrix not tested"
+  ]
+}

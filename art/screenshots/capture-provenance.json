@@ -1,39 +1,34 @@
 {
-  "apk_sha256": "7384c833002528198e914764a96d599363ac9f4cfcaa6e148ad0238d1169905e",
-  "version": "1.2.0",
-  "code": 3,
+  "version": "1.2.1",
+  "code": 16,
+  "apk_sha256": "039a5873d82cf3ed50ccb20cee3b521bb76b928f50abd7738cc22035cb40f34d",
   "device": "Google TV API 34 emulator",
   "display": "1920x1080",
-  "internal_render": "1280x720 surface with adaptive internal scale",
+  "internal_render": "1280x720 surface with adaptive internal scaling",
+  "checks": [
+    "Installed in place over version code 3",
+    "Settings and Preview opened",
+    "Warm captures show changed reel positions"
+  ],
   "captures": [
     {
-      "file": "classic-preview-1.2.0-api34-1920.png",
-      "sha256": "b2b60572aa2a192d7a66b2acec506b5c2bd47b524720a00ce301263a703df048",
-      "bytes": 1619689
+      "file": "classic-preview-1.2.1-api34-1920.png",
+      "sha256": "b52b2957e07621297dbf3239605b30f6a1d0a85e15162570c6c1928ddb1d00bd",
+      "bytes": 1634501
     },
     {
-      "file": "classic-motion-1.2.0-api34-1920.png",
-      "sha256": "19f10a2edb8547d0dd793774c861dea29dd86b87eb6bca21b29fe324c27318de",
-      "bytes": 1632553
+      "file": "classic-motion-1.2.1-api34-1920.png",
+      "sha256": "9fae3aa62a087c2c0c90c1d65295523427c5aa105ff88a37d7fd3e3c6474cb66",
+      "bytes": 1638951
     },
     {
-      "file": "platinum-casino-1.2.0-api34-1920.png",
-      "sha256": "e103f928ced6f4a0f16973f57b5d43b065d2696bbae1bf10b0cb88a1f4dbfa47",
-      "bytes": 1667134
-    },
-    {
-      "file": "settings-1.2.0-api34-1920.png",
-      "sha256": "bd69a08ee253cc6ad266dfba99a840daa6f81717de2024bb34d2dffc9da5be41",
+      "file": "settings-1.2.1-api34-1920.png",
+      "sha256": "52c8010830fc6c94c71ed5cebfe74a6ebc24e0131441d5663db818fd34d4f01d",
       "bytes": 104785
     }
   ],
-  "checks": [
-    "Default lounge preview and later frame show changed reels",
-    "Platinum, sapphire, bright, close, casino and sharp settings read back",
-    "Previous settings restored after the alternate preview"
-  ],
   "limits": [
-    "Physical Fire TV frame pacing not measured for 1.2.0",
-    "Complete option combination matrix not tested"
+    "Physical upgrades from codes 8 and 15 are a separate deployment check",
+    "Physical frame pacing and complete option matrix remain unmeasured"
   ]
 }
